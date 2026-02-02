@@ -30,7 +30,7 @@ func main() {
 
 	// 4) State: store current sensor values.
 	//    nil means NULL (missing).
-	state := make(map[int]*float64)
+	state := make(map[int]*string)
 
 	// 5) Initial state must be all NULL
 	for _, id := range orderedIDs {
@@ -101,14 +101,14 @@ func main() {
 		}
 
 		// 14) Store it in state (need a variable address to take &v)
-		valueCopy := v
-		state[id] = &valueCopy
+		v := valStr
+		state[id] = &v
 	}
 
 	// 15) If scanner ends or errors, we just stop (no extra output required)
 }
 
-func printState(orderedIDs []int, idToKey map[int]string, state map[int]*float64) {
+func printState(orderedIDs []int, idToKey map[int]string, state map[int]*string) {
 	// Print all sensor values, one per line, in ascending ID order
 	for _, id := range orderedIDs {
 		key := idToKey[id]
@@ -118,7 +118,7 @@ func printState(orderedIDs []int, idToKey map[int]string, state map[int]*float64
 			fmt.Printf("%s:NULL\n", key)
 		} else {
 			// Task examples show one decimal place (e.g., 31.0, 15.5)
-			fmt.Printf("%s:%.1f\n", key, *valPtr)
+			fmt.Printf("%s:%s\n", key, *val)
 		}
 	}
 }
