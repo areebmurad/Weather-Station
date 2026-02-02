@@ -94,11 +94,11 @@ func main() {
 		}
 
 		// 13) Otherwise parse float
-		v, err := strconv.ParseFloat(valStr, 64)
+	/* 	v, err := strconv.ParseFloat(valStr, 64)
 		if err != nil {
 			// Invalid float -> ignore
 			continue
-		}
+			} */
 
 		// 14) Store it in state (need a variable address to take &v)
 		v := valStr
