@@ -118,7 +118,7 @@ func printState(orderedIDs []int, idToKey map[int]string, state map[int]*float64
 			fmt.Printf("%s:NULL\n", key)
 		} else {
 			// Task examples show one decimal place (e.g., 31.0, 15.5)
-			fmt.Printf("%s:%.f\n", key, *valPtr)
+			fmt.Printf("%s:%.1f\n", key, *valPtr)
 		}
 	}
 }
