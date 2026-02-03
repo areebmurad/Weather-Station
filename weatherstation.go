@@ -101,11 +101,25 @@ func main() {
 			} */
 
 		// 14) Store it in state (need a variable address to take &v)
-		v := valStr
-		state[id] = &v
+
+		clean := normalizeNumberString(valStr)
+v := clean
+state[id] = &v
+
 	}
 
 	// 15) If scanner ends or errors, we just stop (no extra output required)
+}
+func normalizeNumberString(s string) string {
+	// Remove trailing zeros after decimal:
+	// "180.0" -> "180"
+	// "65.00" -> "65"
+	// "1013.2500" -> "1013.25"
+	if strings.Contains(s, ".") {
+		s = strings.TrimRight(s, "0")
+		s = strings.TrimRight(s, ".")
+	}
+	return s
 }
 
 func printState(orderedIDs []int, idToKey map[int]string, state map[int]*string) {
